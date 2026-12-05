@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbf7ee">
+    <link rel="icon" type="image/png" href="https://aktu.ac.in/images/logo.png">
+    <title>AKTU Navigation Portal</title>
+    <meta name="description"
+        content="AKTU Navigation Portal is your unofficial one-stop portal for Dr. A.P.J. Abdul Kalam Technical University services, including AKTU results, syllabus, fee payment, admit cards, library access, admission details and more.">
+    <meta name="robots" content="index, follow">
+    <meta name="keywords"
+        content="AKTU Navigation Portal,AKTU ERP, AKTU results 2025, AKTU syllabus, AKTU fee payment, AKTU admit card, AKTU ERP login, AKTU student portal, AKTU admission 2025, AKTU previous year papers, AKTU digital library, AKTU circulars, AKTU academic calendar, AKTU scholarships, AKTU placements, Dr APJ Abdul Kalam Technical University, UPSEE 2025, AKTU contact number, AKTU tenders, AKTU jobs">
+    <meta name="author" content="AKTU Navigation Portal Team">
+    <meta name="og:title" content="AKTU Navigation Portal - Student Portal for AKTU Services">
+    <meta name="og:description"
+        content="Access AKTU results, syllabus, fee payment, admit cards, and more through AKTU Navigation Portal, an unofficial portal for Dr. A.P.J. Abdul Kalam Technical University students.">
+    <meta name="og:type" content="website">
+    <meta name="og:url" content="https://aktu-erp.web.app">
+    <meta name="og:image" content="https://aktu.ac.in/images/logo.png">
+    <meta name="twitter:site" content="@AKTU_Lucknow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0a2647;
+            --navy-deep: #051a33;
+            --navy-soft: #14395e;
+            --gold: #b8863b;
+            --gold-bright: #c9973f;
+            --cream: #faf6ec;
+            --cream-alt: #f2ead6;
+            --card: #ffffff;
+            --text: #202632;
+            --subtext: #5c6472;
+            --border: #e6dcc3;
+            --shadow: rgba(10, 38, 71, 0.08);
+            --shadow-strong: rgba(10, 38, 71, 0.18);
+            --radius: 16px;
+            --focus-ring: 0 0 0 3px rgba(184, 134, 59, 0.4);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-weight: 400;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            cursor: pointer;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        [tabindex]:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+            border-radius: 8px;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream-alt);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--navy-soft);
+            border-radius: 8px;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        /* Header */
+        .header {
+            padding: 20px 0 0;
+            background: var(--navy);
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #fff;
+            border: 2px solid var(--gold);
+        }
+
+        .brand-titles h1 {
+            color: #fff;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .subtitle {
+            color: var(--gold-bright);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .live-clock {
+            padding: 8px 16px;
+            font-weight: 700;
+            color: var(--cream);
+            text-align: center;
+            min-width: 130px;
+            background: var(--gold);
+            border-radius: 12px;
+        }
+
+        .clock-time {
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .clock-date {
+            font-size: 10px;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        .intro-section {
+            color: rgba(250, 246, 236, 0.85);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            max-width: 1024px;
+        }
+
+
+        /* Navigation Menu */
+        .nav-menu {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 20px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(201, 151, 63, 0.3);
+            border-radius: var(--radius);
+            padding: 16px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+            text-decoration: none;
+            color: rgba(250, 246, 236, 0.92);
+        }
+
+        .nav-item .icon {
+            width: 26px;
+            height: 26px;
+            color: var(--gold-bright);
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .nav-item.is-active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--cream);
+        }
+
+        .nav-item.is-active .icon {
+            color: var(--cream);
+        }
+
+        .nav-item span.label {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .nav-item p {
+            font-size: 0.72rem;
+            opacity: 0.75;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px 0;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 26px;
+            margin-bottom: 24px;
+            display: none;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.35s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 12px;
+        }
+
+        .section-title .icon {
+            width: 26px;
+            height: 26px;
+            color: var(--gold);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .link-card {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--navy);
+            border-radius: 12px;
+            padding: 18px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px var(--shadow-strong);
+            border-left-color: var(--gold);
+        }
+
+        .link-card h4 {
+            color: var(--navy);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .link-card p {
+            color: var(--subtext);
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--navy);
+            color: #fff;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .link-btn:hover {
+            background: var(--gold);
+            color: var(--navy-deep);
+            transform: translateY(-1px);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 26px auto 0;
+            background: transparent;
+            color: var(--navy);
+            padding: 11px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 2px solid var(--navy);
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        /* Facts Section */
+        #facts-container {
+            font-size: 0.92rem;
+            color: var(--subtext);
+            max-width: 640px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            text-align: left;
+            padding: 26px;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+            border-radius: var(--radius);
+            box-shadow: 0 8px 24px var(--shadow-strong);
+        }
+
+        .welcome-section h2 {
+            color: #fff;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .welcome-section p {
+            color: rgba(250, 246, 236, 0.85);
+            max-width: 1024px;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 30px 20px;
+            background: var(--navy);
+            color: var(--cream);
+            text-align: center;
+            margin-top: 36px;
+        }
+
+        .footer h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .footer p {
+            max-width: 800px;
+            margin: 0 auto 8px;
+            font-size: 0.88rem;
+            color: rgba(250, 246, 236, 0.8);
+        }
+
+        .footer a {
+            color: var(--gold-bright);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer .social-links {
+            margin: 14px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 900px) {
+            .nav-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding-top: 16px;
+            }
+
+            .live-clock {
+                padding: 7px 12px;
+                min-width: 108px;
+                font-size: 0.85rem;
+            }
+
+            .brand-titles h1 {
+                font-size: 1.1rem;
+            }
+
+            .logo {
+                width: 48px;
+                height: 48px;
+            }
+
+            .nav-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .nav-item {
+                padding: 12px 6px;
+            }
+
+            .nav-item .icon {
+                width: 22px;
+                height: 22px;
+            }
+
+            .nav-item span.label {
+                font-size: 0.75rem;
+            }
+
+            .nav-item p {
+                display: none;
+            }
+
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 18px;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 20px 14px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0 14px;
+            }
+
+            .brand-row {
+                gap: 10px;
+            }
+
+            .logo {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+            }
+
+            .brand-titles h1 {
+                font-size: 1rem;
+            }
+
+            .subtitle {
+                font-size: 0.75rem;
+            }
+
+            .nav-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .intro-section {
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .header-content,
+            .nav-menu,
+            .container {
+                max-width: 1320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-top">
+                <div class="brand-row">
+                    <img src="https://aktu.ac.in/images/logo.png" alt="AKTU Logo" class="logo">
+                    <div class="brand-titles">
+                        <h1>AKTU Navigation Portal</h1>
+                        <p class="subtitle">Your Unofficial AKTU Student Portal</p>
+                    </div>
+                </div>
+                <div class="live-clock">
+                    <div class="clock-time" id="time"></div>
+                    <div class="clock-date" id="date"></div>
+                </div>
+            </div>
+            <p class="intro-section">
+                Dr. A.P.J. Abdul Kalam Technical University (AKTU), before 2015 known as the Uttar Pradesh Technical
+                University (UPTU), is a public collegiate university in Lucknow, Uttar Pradesh, India. It was
+                established through the Government of Uttar Pradesh on 8 May 2000. It is an affiliating university,
+                with approximately 800 colleges affiliated to it, accredited by the NAAC with an 'A' grade. Newly
+                inaugurated campus in Jankipuram, Lucknow.
+            </p>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-menu" aria-label="Portal sections">
+            <div class="nav-grid" id="nav-grid"></div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section" id="welcome">
+            <h2>Welcome to AKTU Navigation Portal</h2>
+            <p>Your unofficial one-stop portal for all AKTU services, designed for students with 🫀. Explore
+                results, syllabus, fees, services and more.</p>
+        </div>
+
+        <!-- Results Section -->
+        <div class="content-section" id="results">
+            <h2 class="section-title" data-icon="results">Results</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Semester Results</h4>
+                    <p>Check your semester results and download marksheets.</p>
+                    <a href="https://erp.aktu.ac.in/webpages/oneview/oneview.aspx?AspxAutoDetectCookieSupport=1" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">View Results</a>
+                </div>
+                <div class="link-card">
+                    <h4>Revaluation Results</h4>
+                    <p>Check revaluation and scrutiny results.</p>
+                    <a href="https://erp.aktu.ac.in/webpages/oneview/oneview.aspx?AspxAutoDetectCookieSupport=1" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Revaluation Results</a>
+                </div>
+                <div class="link-card">
+                    <h4>Provisional Degree Certificate</h4>
+                    <p>Print your provisional degree certificate (PDC).</p>
+                    <a href="https://erp.aktu.ac.in/WebPages/Public/Students/Reports/rptPrintStudentPDC.aspx"
+                        class="link-btn" target="_blank" rel="noopener noreferrer">Print PDC</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- ERP Login Section -->
+        <div class="content-section" id="erp">
+            <h2 class="section-title" data-icon="erp">ERP Login</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Student ERP Login</h4>
+                    <p>Access the ERP portal for registration and other tasks.</p>
+                    <a href="https://exams.aktu.ac.in" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">ERP Login</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Circular Section -->
+        <div class="content-section" id="circular">
+            <h2 class="section-title" data-icon="circular">Circulars</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Latest Circulars</h4>
+                    <p>Download and view the latest university circulars.</p>
+                    <a href="https://aktu.ac.in/circulars.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">View Circulars</a>
+                </div>
+                <div class="link-card">
+                    <h4>Academic Calendar</h4>
+                    <p>Check the academic calendar for important dates.</p>
+                    <a href="https://aktu.ac.in/academic-calender.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Academic Calendar</a>
+                </div>
+                <div class="link-card">
+                    <h4>Press Releases</h4>
+                    <p>View latest press releases from AKTU.</p>
+                    <a href="https://aktu.ac.in/press-release.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Press Releases</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Syllabus Section -->
+        <div class="content-section" id="syllabus">
+            <h2 class="section-title" data-icon="syllabus">Syllabus</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Current Syllabus</h4>
+                    <p>Access the latest syllabus for all courses and branches.</p>
+                    <a href="https://aktu.ac.in/syllabus.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">View Syllabus</a>
+                </div>
+                <div class="link-card">
+                    <h4>Previous Year Papers</h4>
+                    <p>Download previous year question papers for exam preparation.</p>
+                    <a href="https://aktuonline.com" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Question Papers</a>
+                </div>
+                <div class="link-card">
+                    <h4>E-Learning Resources</h4>
+                    <p>Access additional study resources and notes.</p>
+                    <a href="https://aktu.ac.in/e-learning.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Study Materials</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Fees Section -->
+        <div class="content-section" id="fees">
+            <h2 class="section-title" data-icon="fees">Fees</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Pay Fees Online</h4>
+                    <p>Securely pay your semester fees through the ERP portal.</p>
+                    <a href="https://exams.aktu.ac.in" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Pay Now</a>
+                </div>
+                <div class="link-card">
+                    <h4>Fee Structure</h4>
+                    <p>View the detailed fee structure for all programs.</p>
+                    <a href="https://aktu.ac.in/fee-structure.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Fee Structure</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Library Section -->
+        <div class="content-section" id="library">
+            <h2 class="section-title" data-icon="library">Library</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Digital Library</h4>
+                    <p>Access e-books, journals, and digital resources.</p>
+                    <a href="https://ndl.iitkgp.ac.in/" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Access Library</a>
+                </div>
+                <div class="link-card">
+                    <h4>Open Access Journals</h4>
+                    <p>Access free academic journals and publications.</p>
+                    <a href="https://doaj.org/" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Open Access</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Contact & Support Section -->
+        <div class="content-section" id="contact">
+            <h2 class="section-title" data-icon="contact">Support</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Contact Information</h4>
+                    <p>Find contact details for university offices and departments.</p>
+                    <a href="https://aktu.ac.in/contact-us.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Contact Us</a>
+                </div>
+                <div class="link-card">
+                    <h4>Grievance Form</h4>
+                    <p>Submit the grievance form or check the status.</p>
+                    <a href="https://erp.aktu.ac.in/Webpages/StudentServices/frmStudentGrievance.aspx"
+                        class="link-btn" target="_blank" rel="noopener noreferrer">Go to Dashboard</a>
+                </div>
+                <div class="link-card">
+                    <h4>Help & Support</h4>
+                    <p>Reach out for academic and technical assistance.</p>
+                    <p>Student Grievance Help Desk: <strong>0522-2336805</strong></p>
+                    <a href="mailto:helpdesk@aktu.ac.in" class="link-btn">Email Support</a>
+                </div>
+                <div class="link-card">
+                    <h4>FAQs</h4>
+                    <p>Frequently asked questions and answers.</p>
+                    <a href="https://aktu.ac.in/faq.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">View FAQs</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Tenders & Jobs Section -->
+        <div class="content-section" id="tenders">
+            <h2 class="section-title" data-icon="tenders">Tenders & Jobs</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Current Tenders</h4>
+                    <p>View active tenders and procurement notices.</p>
+                    <a href="https://aktu.ac.in/tender.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">View Tenders</a>
+                </div>
+                <div class="link-card">
+                    <h4>Job Openings</h4>
+                    <p>Explore job opportunities at AKTU.</p>
+                    <a href="https://aktu.ac.in/career.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">View Jobs</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Career Opportunity Section -->
+        <div class="content-section" id="career">
+            <h2 class="section-title" data-icon="career">Career Services</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Career Resources</h4>
+                    <p>Access job postings, internships, and career guidance.</p>
+                    <a href="https://aktu.ac.in/career.html" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Career Services</a>
+                </div>
+                <div class="link-card">
+                    <h4>Placement Portal</h4>
+                    <p>Register for campus placements and internships.</p>
+                    <a href="https://cptc.aktu.ac.in" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Placement Portal</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Admission Section -->
+        <div class="content-section" id="admission">
+            <h2 class="section-title" data-icon="admission">Admission</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Admission Process</h4>
+                    <p>Complete details on admission procedures and requirements.</p>
+                    <a href="https://uptac.admissions.nic.in/" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Admission Info</a>
+                </div>
+                <div class="link-card">
+                    <h4>Entrance Exams</h4>
+                    <p>Information on UPSEE and other entrance exams.</p>
+                    <a href="https://uptac.admissions.nic.in/" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Entrance Exams</a>
+                </div>
+                <div class="link-card">
+                    <h4>Counselling Info</h4>
+                    <p>View the counselling schedule for admissions.</p>
+                    <a href="https://uptac.admissions.nic.in/institutes" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Counselling Info</a>
+                </div>
+                <div class="link-card">
+                    <h4>Know Your Application ID</h4>
+                    <p>Retrieve your application ID for admissions.</p>
+                    <a href="https://erp.aktu.ac.in/WebPages/StudentServices/frmKnowYourApplicationId.aspx?enc=qSh9f6zJQsPprtEvN3VgB+TRZyRubdSJpH6KAYhc7dY="
+                        class="link-btn" target="_blank" rel="noopener noreferrer">Know ID</a>
+                </div>
+                <div class="link-card">
+                    <h4>Application Status</h4>
+                    <p>Check the status of your application.</p>
+                    <a href="https://erp.aktu.ac.in/WebPages/StudentServices/frmSSApplicationStatus.aspx?enc=qSh9f6zJQsPprtEvN3VgB0qnZevOT67nXCeHweMKtTo="
+                        class="link-btn" target="_blank" rel="noopener noreferrer">Check Status</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Admit Card Section -->
+        <div class="content-section" id="admitcard">
+            <h2 class="section-title" data-icon="admitcard">Admit Card</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h4>Download Admit Card</h4>
+                    <p>Download your examination admit card via ERP.</p>
+                    <a href="https://exams.aktu.ac.in" class="link-btn" target="_blank"
+                        rel="noopener noreferrer">Download</a>
+                </div>
+                <div class="link-card">
+                    <h4>Exam Center Attendance</h4>
+                    <p>View exam center attendance details.</p>
+                    <a href="https://erp.aktu.ac.in/WebPages/Public/Examination/rptStudentExamCenterAttendance.aspx"
+                        class="link-btn" target="_blank" rel="noopener noreferrer">View Attendance</a>
+                </div>
+            </div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn">Back to Menu</a>
+        </div>
+
+        <!-- Facts Section -->
+        <div class="content-section" id="facts">
+            <h2 class="section-title" data-icon="facts">Interesting AKTU Facts</h2>
+            <div id="facts-container"></div>
+            <a href="#" onclick="backToMenu(event)" class="back-btn" style="margin-top: 20px;">Back to Menu</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Dr. A.P.J. Abdul Kalam Technical University (AKTU) affiliates over 800 colleges, serving 400,000 students
+            across Uttar Pradesh. This unofficial portal simplifies access to student services.</p>
+        <div class="social-links">
+            <a href="https://x.com/AKTU_Lucknow" target="_blank" rel="noopener noreferrer">Twitter</a>
+            <a href="https://in.linkedin.com/school/aktuofficial/" target="_blank"
+                rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.youtube.com/@AKTUDigitalEducationUP" target="_blank"
+                rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.instagram.com/aktu_university/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+        <p>For official information, visit <a href="https://aktu.ac.in">aktu.ac.in</a></p>
+        <p style="margin-top: 10px; font-size: 0.78rem; opacity: 0.75;">
+            Created for students with 🫀 | Unofficial AKTU Portal
+        </p>
+    </div>
+
+    <script>
+        // Inline SVG icon library (stroke-based, inherits currentColor)
+        const ICONS = {
+            results: '<path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6"/>',
+            erp: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+            admitcard: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10h5M13 14h5"/>',
+            circular: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+            syllabus: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5V4.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
+            fees: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5M12 16.5v.5"/>',
+            library: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 6h7M9 10h7"/>',
+            contact: '<path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h3l2 5-2 1.2a11 11 0 0 0 5.3 5.3L14 13l5 2v3a1.5 1.5 0 0 1-1.5 1.5C9.4 19.5 4.5 14.6 3 6.5V5.5z"/>',
+            tenders: '<path d="M9 2h6l1 4H8l1-4z"/><path d="M6 6h12l1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 6z"/><path d="M9 11h6M9 15h6"/>',
+            career: '<path d="M12 2l2.6 5.6L21 8.5l-4.5 4.3 1 6.2L12 16l-5.5 3 1-6.2L3 8.5l6.4-.9L12 2z"/>',
+            admission: '<path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M6 10.5v4.5c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M21 7.5v6"/>',
+            facts: '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>'
+        };
+
+        const navItems = [
+            { id: 'results', label: 'Results', desc: 'Check Semester Results' },
+            { id: 'erp', label: 'ERP Login', desc: 'Access Student ERP' },
+            { id: 'admitcard', label: 'Admit Card', desc: 'Download Admit Cards' },
+            { id: 'circular', label: 'Circulars', desc: 'View Latest Circulars' },
+            { id: 'syllabus', label: 'Syllabus', desc: 'Course Syllabus' },
+            { id: 'fees', label: 'Fees', desc: 'Fee Payment & Structure' },
+            { id: 'library', label: 'Library', desc: 'Digital Library Access' },
+            { id: 'contact', label: 'Support', desc: 'Help & Contact Info' },
+            { id: 'tenders', label: 'Tenders & Jobs', desc: 'Job Opportunities' },
+            { id: 'career', label: 'Career Services', desc: 'Career Opportunities' },
+            { id: 'admission', label: 'Admission', desc: 'Admission Process' },
+            { id: 'facts', label: 'Facts', desc: 'Interesting AKTU Facts' }
+        ];
+
+        function svg(name, size) {
+            return `<svg class="icon" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">${ICONS[name]}</svg>`;
+        }
+
+        function buildNav() {
+            const container = document.getElementById('nav-grid');
+            navItems.forEach(item => {
+                const el = document.createElement('a');
+                el.href = '#';
+                el.className = 'nav-item';
+                el.dataset.section = item.id;
+                el.setAttribute('role', 'button');
+                el.innerHTML = `${svg(item.id, 26)}<span class="label">${item.label}</span><p>${item.desc}</p>`;
+                el.addEventListener('click', (e) => { e.preventDefault(); showSection(item.id); });
+                container.appendChild(el);
+            });
+        }
+        buildNav();
+
+        // Insert icons into section titles
+        document.querySelectorAll('.section-title[data-icon]').forEach(h => {
+            const name = h.dataset.icon;
+            h.insertAdjacentHTML('afterbegin', svg(name, 26));
+        });
+
+        // Live Clock Function
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('time').textContent = timeString;
+            const dateString = now.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+            document.getElementById('date').textContent = dateString;
+        }
+
+        // Auto-updating Facts
+        const facts = [
+            "AKTU affiliates over 800 colleges across Uttar Pradesh, making it one of Asia's largest technical universities.",
+            "Over 400,000 students are enrolled in AKTU's programs, from B.Tech to Ph.D.",
+            "AKTU conducts the UPSEE, one of India's largest state-level entrance exams.",
+            "The university was renamed in 2015 to honor Dr. A.P.J. Abdul Kalam, India's 'Missile Man'.",
+            "AKTU's campus in Lucknow spans over 100 acres, housing advanced research facilities."
+        ];
+
+        function updateFacts() {
+            const factsContainer = document.getElementById('facts-container');
+            const randomFact = facts[Math.floor(Math.random() * facts.length)];
+            factsContainer.textContent = randomFact;
+        }
+
+        function setActiveNav(sectionId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.toggle('is-active', item.dataset.section === sectionId);
+            });
+        }
+
+        // Show Section Function
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('welcome').style.display = 'none';
+            const targetSection = document.getElementById(sectionId);
+            targetSection.classList.add('active');
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveNav(sectionId);
+        }
+
+        // Back to Menu Function
+        function backToMenu(e) {
+            if (e) e.preventDefault();
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('welcome').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setActiveNav(null);
+        }
+
+        // Initialize
+        updateClock();
+        setInterval(updateClock, 1000);
+        updateFacts();
+        setInterval(updateFacts, 10000);
+    </script>
+</body>
+
+</html>
